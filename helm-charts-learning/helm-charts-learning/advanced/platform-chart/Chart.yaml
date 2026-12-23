@@ -1,0 +1,11 @@
+apiVersion: v2
+name: web-platform
+description: Advanced web chart with optional dependency and lifecycle checks
+type: application
+version: 0.1.0
+appVersion: "1.28"
+dependencies:
+  - name: worker
+    version: 0.1.0
+    repository: ""
+    condition: worker.enabled

@@ -1,0 +1,8 @@
+replicas: 2
+appLabel: dev
+image:
+  repository: nginx
+  tag: "1.28"
+containerPort: 80
+service:
+  port: 80

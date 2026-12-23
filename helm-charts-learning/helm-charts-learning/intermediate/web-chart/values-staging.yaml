@@ -1,0 +1,6 @@
+replicas: 3
+config:
+  message: Welcome to STAGING!
+env:
+  APP_ENV: staging
+  LOG_LEVEL: debug

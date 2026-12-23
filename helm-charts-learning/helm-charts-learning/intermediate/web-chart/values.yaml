@@ -1,0 +1,25 @@
+replicas: 2
+image:
+  repository: nginx
+  tag: "1.28"
+containerPort: 80
+service:
+  type: ClusterIP
+  port: 80
+  nodePort: null
+config:
+  enabled: true
+  message: Welcome to intermediate Helm!
+env:
+  APP_ENV: dev
+  LOG_LEVEL: info
+extraLabels:
+  team: learning
+existingSecret: ""
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

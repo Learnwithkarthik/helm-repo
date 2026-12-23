@@ -1,0 +1,10 @@
+{{- if .Values.config.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "intermediate.fullname" . }}-page
+data:
+  index.html: |
+    <!doctype html>
+    <html><body><h1>{{ .Values.config.message | html }}</h1></body></html>
+{{- end }}

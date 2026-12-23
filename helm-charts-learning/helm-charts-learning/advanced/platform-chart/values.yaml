@@ -1,0 +1,31 @@
+replicas: 2
+image:
+  repository: nginx
+  tag: "1.28"
+containerPort: 80
+service:
+  port: 80
+config:
+  message: Welcome to advanced Helm!
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+ingress:
+  enabled: false
+  className: nginx
+  host: helm-demo.example.test
+hooks:
+  enabled: false
+worker:
+  enabled: false
+  replicas: 1
+  image: nginx:1.28
